@@ -1,32 +1,47 @@
-## 项目名称
-> 请介绍一下你的项目吧  
+# DevPeek 功能测试 Demo
 
+内部场景目录，当前只覆盖 **参数转换** 的各内置加密方式。左侧选算法，右侧发带密文字段的真实请求，对照 DevPeek 解密结果。
 
+## 运行
 
-## 运行条件
-> 列出运行该项目所必须的条件和相关依赖  
-* 条件一
-* 条件二
-* 条件三
+```bash
+pnpm install
+pnpm dev
+```
 
+| 服务 | 默认地址 |
+| --- | --- |
+| 场景页 | http://127.0.0.1:5173 |
+| API | http://127.0.0.1:4177 |
 
+浏览器走 DevPeek 代理（默认 `8888`）。
 
-## 运行说明
-> 说明如何运行和使用你的项目，建议给出具体的步骤说明
-* 操作一
-* 操作二
-* 操作三  
+## 案例
 
+每种算法一页，请求体都是 `{"data":"<密文或摘要>"}`，对照明文默认 `hello-devpeek`。
 
+| 场景 | 路由 | DevPeek 算法 |
+| --- | --- | --- |
+| Base64 | `#/transform/base64` | Base64 |
+| AES-ECB | `#/transform/aes-ecb` | AES-ECB |
+| AES-CBC | `#/transform/aes-cbc` | AES-CBC |
+| AES-GCM | `#/transform/aes-gcm` | AES-GCM（Tag 拼接在密文末尾） |
+| DES-CBC | `#/transform/des-cbc` | DES-CBC |
+| 3DES-CBC | `#/transform/3des-cbc` | 3DES-CBC |
+| RSA PKCS#1 | `#/transform/rsa-pkcs1` | RSA / PKCS#1 |
+| RSA OAEP | `#/transform/rsa-oaep` | RSA / OAEP SHA-256 |
+| MD5 | `#/transform/md5` | MD5（不可逆） |
+| SHA-256 | `#/transform/sha256` | SHA-256（不可逆） |
+| HMAC-SHA256 | `#/transform/hmac-sha256` | HMAC-SHA256（不可逆） |
 
-## 测试说明
-> 如果有测试相关内容需要说明，请填写在这里  
+密钥与主仓库 `tests/unit/conversion` 用例一致。RSA 演示密钥在 `src/lib/rsaDemoKeys.js`。
 
+准备密文会先打 `POST /api/crypto/pack`，真正给参数转换看的是 `POST /api/transform/<id>`。
 
+DES-CBC 在 OpenSSL 3 默认不可用。`pnpm dev` / `pnpm dev:api` 已加上 `--openssl-legacy-provider`，保证本仓库能发出密文。DevPeek 进程若未开 legacy，解密可能失败。
 
-## 技术架构
-> 使用的技术框架或系统架构图等相关说明，请填写在这里  
+RSA PKCS#1 私钥解密在 Node 20+ 可能被禁用（CVE-2023-46809）；本页仍会发出密文，OAEP 页可完整往返。
 
+## 加场景
 
-## 协作者
-> 高效的协作会激发无尽的创造力，将他们的名字记录在这里吧
+`src/scenarios/<id>/` 增加 `meta.js` + `Page.vue`，并在 `server/lib/demoCrypto.mjs`、`src/lib/transformCases.js` 补同一套参数。
