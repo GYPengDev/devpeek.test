@@ -1,5 +1,6 @@
 export const groups = [
-  { id: 'transform', title: '参数转换' },
+  { id: 'transform', title: '参数转换 · 请求' },
+  { id: 'response', title: '参数转换 · 响应' },
 ]
 
 const metaModules = import.meta.glob('./scenarios/*/meta.js', { eager: true })

@@ -1,4 +1,4 @@
-export const API_BASE = import.meta.env.VITE_API_BASE || 'http://127.0.0.1:4177'
+export const API_BASE = import.meta.env.VITE_API_BASE || 'http://172.20.3.82:4177'
 export const WS_BASE = API_BASE.replace(/^http/, 'ws')
 
 export function apiUrl(path, query) {

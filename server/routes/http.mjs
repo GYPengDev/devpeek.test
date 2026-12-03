@@ -1,4 +1,10 @@
-import { packCase, unpackCase, CRYPTO_CASES } from '../lib/demoCrypto.mjs'
+import {
+  packCase,
+  unpackCase,
+  CRYPTO_CASES,
+  packFormMultiRequest,
+  packFormMultiResponse,
+} from '../lib/demoCrypto.mjs'
 
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
@@ -67,6 +73,28 @@ export async function handleHttp(req, res) {
     return
   }
 
+  if (path === '/api/crypto/pack-form-multi' && req.method === 'POST') {
+    const json = parseJsonSafe(await readBody(req)) || {}
+    try {
+      sendJson(res, 200, { ok: true, ciphers: packFormMultiRequest(json.plains || {}) })
+    } catch (err) {
+      sendJson(res, 500, { ok: false, error: String(err.message || err) })
+    }
+    return
+  }
+
+  if (path === '/api/transform/aes-form-multi' && req.method === 'POST') {
+    await readBody(req)
+    const responseCiphers = packFormMultiResponse()
+    const out = new URLSearchParams()
+    for (const [key, value] of Object.entries(responseCiphers)) {
+      out.set(key, value)
+    }
+    out.set('ok', '1')
+    sendText(res, 200, out.toString(), 'application/x-www-form-urlencoded; charset=utf-8')
+    return
+  }
+
   if (path === '/api/crypto/pack' && req.method === 'POST') {
     const json = parseJsonSafe(await readBody(req)) || {}
     const id = String(json.id || '')
@@ -108,6 +136,72 @@ export async function handleHttp(req, res) {
         received: cipher,
         error: String(err.message || err),
       })
+    }
+    return
+  }
+
+  if (path.startsWith('/api/response-shape/') && req.method === 'GET') {
+    const shape = path.slice('/api/response-shape/'.length)
+    const algo = String(url.searchParams.get('algo') || 'aes-gcm')
+    const plain = String(url.searchParams.get('plain') || 'hello-devpeek').slice(0, 1024)
+    if (!CRYPTO_CASES[algo] || !CRYPTO_CASES[algo].reversible) {
+      sendJson(res, 400, { ok: false, error: 'algo must be a reversible crypto case', algo })
+      return
+    }
+    try {
+      if (shape === 'json') {
+        const blob = JSON.stringify({ ok: true, msg: plain, user: 'alice' })
+        const packed = packCase(algo, blob)
+        sendText(res, 200, packed.cipher, 'text/plain; charset=utf-8')
+        return
+      }
+      const packed = packCase(algo, plain)
+      if (shape === 'field') {
+        sendJson(res, 200, { ok: true, shape, algorithm: algo, data: packed.cipher })
+        return
+      }
+      if (shape === 'nested') {
+        sendJson(res, 200, { ok: true, shape, result: { data: packed.cipher } })
+        return
+      }
+      if (shape === 'array') {
+        sendJson(res, 200, { ok: true, list: [{ data: packed.cipher }] })
+        return
+      }
+      if (shape === 'whole') {
+        sendText(res, 200, packed.cipher, 'text/plain; charset=utf-8')
+        return
+      }
+      if (shape === 'octet') {
+        applyCors(res)
+        res.writeHead(200, { 'Content-Type': 'application/octet-stream' })
+        res.end(JSON.stringify({ ok: true, data: packed.cipher }))
+        return
+      }
+      sendJson(res, 404, { ok: false, error: 'unknown response shape', shape })
+    } catch (err) {
+      sendJson(res, 500, { ok: false, error: String(err.message || err) })
+    }
+    return
+  }
+
+  if (path.startsWith('/api/response/') && req.method === 'GET') {
+    const id = path.slice('/api/response/'.length)
+    if (!CRYPTO_CASES[id] || !CRYPTO_CASES[id].reversible) {
+      sendJson(res, 404, { ok: false, error: 'unknown response case', id })
+      return
+    }
+    const plain = String(url.searchParams.get('plain') || 'hello-devpeek').slice(0, 1024)
+    try {
+      const packed = packCase(id, plain)
+      sendJson(res, 200, {
+        ok: true,
+        id,
+        algorithm: packed.algorithmId,
+        data: packed.cipher,
+      })
+    } catch (err) {
+      sendJson(res, 500, { ok: false, error: String(err.message || err) })
     }
     return
   }

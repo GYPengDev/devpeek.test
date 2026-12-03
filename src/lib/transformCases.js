@@ -143,3 +143,28 @@ export const TRANSFORM_CASES = {
     ],
   },
 }
+
+/** 可逆算法，用作响应解密案例（摘要类不解）。 */
+export const RESPONSE_ALGO_IDS = [
+  'base64',
+  'aes-ecb',
+  'aes-cbc',
+  'aes-gcm',
+  'des-cbc',
+  '3des-cbc',
+  'rsa-pkcs1',
+  'rsa-oaep',
+]
+
+/**
+ * 把请求侧「目标字段」改成响应侧文案，其余密钥参数不变。
+ * @param {string} caseId
+ * @param {string} [targetValue]
+ */
+export function responseRuleParams(caseId, targetValue = '响应 JSON → data') {
+  const cfg = TRANSFORM_CASES[caseId]
+  if (!cfg) return []
+  return cfg.ruleParams.map((row) =>
+    row.label === '目标字段' ? { label: row.label, value: targetValue } : row,
+  )
+}

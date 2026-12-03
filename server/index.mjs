@@ -18,5 +18,5 @@ const server = http.createServer((req, res) => {
 attachWs(server)
 
 server.listen(PORT, HOST, () => {
-  console.log(`[api] http://127.0.0.1:${PORT}  (LAN: http://<本机IP>:${PORT})`)
+  console.log(`[api] http://172.20.3.82:${PORT}`)
 })

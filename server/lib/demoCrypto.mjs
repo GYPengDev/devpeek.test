@@ -8,8 +8,21 @@ import {
   publicEncrypt,
 } from 'node:crypto'
 import { RSA_PRIVATE_KEY, RSA_PUBLIC_KEY } from '../../src/lib/rsaDemoKeys.js'
+import {
+  AES_FORM_KEY_A,
+  AES_FORM_KEY_B,
+  AES_FORM_REQUEST_FIELDS,
+  AES_FORM_RESPONSE_FIELDS,
+  aesFormKeyForGroup,
+} from '../../src/lib/aesFormMulti.js'
 
 export { RSA_PRIVATE_KEY, RSA_PUBLIC_KEY }
+export {
+  AES_FORM_KEY_A,
+  AES_FORM_KEY_B,
+  AES_FORM_REQUEST_FIELDS,
+  AES_FORM_RESPONSE_FIELDS,
+}
 
 const AES_KEY = '1234567890123456'
 const AES_IV = 'abcdefghijklmnop'
@@ -30,14 +43,61 @@ function rsaOptions(padding, oaepHash) {
   return { padding: constants.RSA_PKCS1_PADDING }
 }
 
+function aesEcbWithKey(key, plain) {
+  const cipher = createCipheriv('aes-128-ecb', key, null)
+  return Buffer.concat([cipher.update(String(plain ?? ''), 'utf8'), cipher.final()]).toString('base64')
+}
+
+function aesEcbDecryptWithKey(key, b64) {
+  const decipher = createDecipheriv('aes-128-ecb', key, null)
+  return Buffer.concat([
+    decipher.update(Buffer.from(String(b64 ?? ''), 'base64')),
+    decipher.final(),
+  ]).toString('utf8')
+}
+
 function aesEcb(plain) {
-  const cipher = createCipheriv('aes-128-ecb', AES_KEY, null)
-  return Buffer.concat([cipher.update(plain, 'utf8'), cipher.final()]).toString('base64')
+  return aesEcbWithKey(AES_KEY, plain)
 }
 
 function aesEcbDecrypt(b64) {
-  const decipher = createDecipheriv('aes-128-ecb', AES_KEY, null)
-  return Buffer.concat([decipher.update(Buffer.from(b64, 'base64')), decipher.final()]).toString('utf8')
+  return aesEcbDecryptWithKey(AES_KEY, b64)
+}
+
+function packFormFieldMap(fields, plains = {}) {
+  const ciphers = {}
+  for (const field of fields) {
+    const plain = plains[field.key] != null ? String(plains[field.key]) : field.defaultPlain
+    ciphers[field.key] = aesEcbWithKey(aesFormKeyForGroup(field.group), plain)
+  }
+  return ciphers
+}
+
+function unpackFormFieldMap(fields, values = {}) {
+  const plains = {}
+  const errors = {}
+  for (const field of fields) {
+    const cipher = values[field.key]
+    if (cipher == null || String(cipher) === '') continue
+    try {
+      plains[field.key] = aesEcbDecryptWithKey(aesFormKeyForGroup(field.group), cipher)
+    } catch (err) {
+      errors[field.key] = String(err.message || err)
+    }
+  }
+  return { plains, errors }
+}
+
+export function packFormMultiRequest(plains = {}) {
+  return packFormFieldMap(AES_FORM_REQUEST_FIELDS, plains)
+}
+
+export function unpackFormMultiRequest(values = {}) {
+  return unpackFormFieldMap(AES_FORM_REQUEST_FIELDS, values)
+}
+
+export function packFormMultiResponse() {
+  return packFormFieldMap(AES_FORM_RESPONSE_FIELDS, {})
 }
 
 function aesCbc(plain) {
