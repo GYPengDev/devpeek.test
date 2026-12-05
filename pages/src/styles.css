@@ -189,6 +189,8 @@ a { color: var(--accent); }
 
 .hint { background: #fff8e6; color: #6b5200; }
 .expect { background: #f4f7fb; margin-top: 10px; }
+.expect p { margin: 0 0 6px; font-weight: 650; color: var(--text); }
+.expect ol { margin: 0; }
 .expect li { margin: 4px 0; }
 
 .panel {

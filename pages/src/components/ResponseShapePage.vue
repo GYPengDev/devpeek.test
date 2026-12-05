@@ -4,8 +4,7 @@
     <section class="panel">
       <h3>在 DevPeek 里这样配</h3>
       <p class="summary">
-        算法用 AES-GCM（与请求侧 AES-GCM 页同一套密钥）。本页测的是<strong>响应落点</strong>，不是算法本身。
-        对 <code>GET {{ path }}</code> 配响应转换，目标见下。
+        密钥与请求解密里的 AES-GCM 相同。对 <code>GET {{ path }}</code> 的响应做参数转换，目标见下。
       </p>
       <dl class="param-list">
         <template v-for="row in ruleParams" :key="row.label">
@@ -18,7 +17,7 @@
       </dl>
     </section>
     <section class="panel">
-      <h3>发请求</h3>
+      <h3>发送</h3>
       <p class="summary">{{ meta.sendHint }}</p>
       <div class="actions">
         <button class="btn primary" type="button" @click="send">GET {{ path }}</button>

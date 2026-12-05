@@ -1,14 +1,14 @@
 export const SITE_ORIGIN = 'https://devpeek.ypgao.com'
 export const SITE_BASE = '/playground'
-export const SITE_NAME = 'DevPeek 功能测试'
+export const SITE_NAME = 'DevPeek 参数转换示例'
 
 export const groups = [
-  { id: 'transform', title: '参数转换 · 请求' },
-  { id: 'response', title: '参数转换 · 响应' },
+  { id: 'transform', title: '请求解密' },
+  { id: 'response', title: '响应解密' },
 ]
 
-const HOME_TITLE = 'DevPeek 功能测试：请求与响应参数转换'
-const HOME_DESCRIPTION = 'DevPeek 参数转换的公开用例。覆盖 Base64、AES、DES、3DES、RSA、MD5、SHA-256 与 HMAC，分别演示请求解密和响应解密。'
+const HOME_TITLE = 'DevPeek 参数转换示例'
+const HOME_DESCRIPTION = '用固定地址试 DevPeek 的参数转换。覆盖 Base64、AES、DES、3DES、RSA、MD5、SHA-256 与 HMAC 的请求解密和响应解密。'
 
 export function canonicalUrl(path) {
   const normalized = path.startsWith('/') ? path : `/${path}`
@@ -127,7 +127,7 @@ export function applyDocumentSeo(doc) {
 export function applyNotFoundSeo() {
   if (typeof document === 'undefined') return
   document.title = `页面不存在 · ${SITE_NAME}`
-  upsertMeta('name', 'description', '这个地址没有对应的参数转换用例。')
+  upsertMeta('name', 'description', '这个地址没有对应的参数转换示例。')
   upsertMeta('name', 'robots', 'noindex, follow')
   document.head.querySelector('link[rel="canonical"]')?.remove()
   document.getElementById('seo-jsonld')?.remove()

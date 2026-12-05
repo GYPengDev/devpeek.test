@@ -3,12 +3,10 @@ export default {
   group: 'response',
   order: 5,
   title: 'DES-CBC',
-  summary: '响应 JSON.data 为 DES-CBC 密文。本仓库 API 已开 OpenSSL legacy；DevPeek 进程若未开，解密可能失败。',
+  summary: '响应 JSON 的 data 是 DES-CBC 密文。部分环境默认关闭 DES，DevPeek 若解不开，先确认本机允许这个算法。',
   features: ['响应解密', 'DES-CBC', 'JSON 字段'],
-  proxy: '系统代理到 DevPeek。只看 GET /api/response/des-cbc。',
   expect: [
-    '抓包出现 GET /api/response/des-cbc，响应 data 是密文',
-    '参数转换打开「响应」，目标 JSON 字段 data，Key / IV 按页上复制',
-    '详情「参数转换」产出 hello-devpeek（DevPeek 未开 legacy 时记下失败即可）',
+    '抓包详情的「参数转换」里，响应原始值是密文，产出是你填的明文。',
+    '请求本身没有密文。',
   ],
 }

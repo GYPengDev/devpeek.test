@@ -5,10 +5,12 @@
     <div class="chips">
       <span v-for="feature in meta.features || []" :key="feature" class="chip">{{ feature }}</span>
     </div>
-    <p v-if="meta.proxy" class="hint">{{ meta.proxy }}</p>
-    <ol v-if="meta.expect?.length" class="expect">
-      <li v-for="item in meta.expect" :key="item">{{ item }}</li>
-    </ol>
+    <div v-if="meta.expect?.length" class="expect">
+      <p>发送后</p>
+      <ol>
+        <li v-for="item in meta.expect" :key="item">{{ item }}</li>
+      </ol>
+    </div>
   </header>
 </template>
 

@@ -4,8 +4,7 @@
     <section class="panel">
       <h3>在 DevPeek 里这样配</h3>
       <p class="summary">
-        先建加解密规则，再对 <code>GET {{ path }}</code> 做<strong>响应</strong>参数转换（不是请求）。
-        目标为响应 JSON 字段 <code>data</code>。下面参数可点复制。
+        先建一条加解密配置，再对 <code>GET {{ path }}</code> 的响应 JSON 字段 <code>data</code> 做参数转换。下面的参数可以复制。
       </p>
       <dl class="param-list">
         <template v-for="row in ruleParams" :key="row.label">
@@ -18,12 +17,12 @@
       </dl>
     </section>
     <section class="panel">
-      <h3>发请求（响应才是密文）</h3>
+      <h3>发送</h3>
       <div class="form-grid">
-        <label for="plain">对照明文</label>
+        <label for="plain">明文</label>
         <textarea id="plain" v-model="plain" rows="3" />
       </div>
-      <p class="summary">服务端会把这段明文加密进响应 <code>data</code>。请求本身无密文，列表里这条是 GET。</p>
+      <p class="summary">响应 <code>data</code> 里会是这段密文。请求本身没有密文。</p>
       <pre class="cipher-preview">{{ cipher || '准备中…' }}</pre>
       <div class="actions">
         <button class="btn primary" type="button" :disabled="!cipher" @click="send">

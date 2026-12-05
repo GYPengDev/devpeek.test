@@ -4,9 +4,7 @@
     <section class="panel">
       <h3>在 DevPeek 里这样配</h3>
       <p class="summary">
-        两条 AES-ECB 加解密，再给
-        <code>POST {{ path }}</code>
-        配 4 条请求转换 + 4 条响应转换（可写在同一条规则的 apply / responseApply）。
+        建两条 AES-ECB 加解密配置。请求的 token、userId、payload、extra，以及响应的 session、profile、ticket、meta，各做一条参数转换，可以写在同一条规则里。
       </p>
       <dl class="param-list">
         <template v-for="row in ruleParams" :key="row.label">
@@ -19,12 +17,12 @@
       </dl>
     </section>
     <section class="panel">
-      <h3>发 Form 密文</h3>
+      <h3>发送</h3>
       <div v-for="field in requestFields" :key="field.key" class="form-grid">
         <label :for="field.key">{{ field.key }}（密钥 {{ field.group }}）</label>
         <textarea :id="field.key" v-model="plains[field.key]" rows="2" />
       </div>
-      <p class="summary">即将 POST 的 urlencoded 正文（<code>note</code> 不加密）：</p>
+      <p class="summary">即将发送的表单正文，<code>note</code> 保持明文。准备表单的请求可以不看，DevPeek 里看下面这次发送。</p>
       <pre class="cipher-preview">{{ bodyPreview || '准备中…' }}</pre>
       <div class="actions">
         <button class="btn primary" type="button" :disabled="!ready" @click="send">

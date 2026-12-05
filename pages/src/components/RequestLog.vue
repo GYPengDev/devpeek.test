@@ -1,7 +1,7 @@
 <template>
   <section class="panel">
     <h3>本页请求结果</h3>
-    <p v-if="!entries.length" class="log-empty">还没有发出请求。点上方按钮后，这里会显示本页是否成功；DevPeek 列表应同步出现对应记录。</p>
+    <p v-if="!entries.length" class="log-empty">还没有发送。点上面的按钮后，这里会显示这次请求是否成功，DevPeek 抓包列表里也会出现同一条。</p>
     <div v-else class="log-list">
       <article v-for="(item, index) in entries" :key="index" class="log-item">
         <header>

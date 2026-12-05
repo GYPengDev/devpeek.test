@@ -3,7 +3,7 @@
     <ScenarioHeader :meta="meta" />
     <section class="panel">
       <h3>在 DevPeek 里这样配</h3>
-      <p class="summary">先建一条加解密规则，再对 <code>POST {{ path }}</code> 的 Body 字段 <code>data</code> 做参数转换。下面参数可点复制。</p>
+      <p class="summary">先建一条加解密配置，再对 <code>POST {{ path }}</code> 的 Body 字段 <code>data</code> 做参数转换。下面的参数可以复制。</p>
       <dl class="param-list">
         <template v-for="row in caseConfig.ruleParams" :key="row.label">
           <dt>{{ row.label }}</dt>
@@ -15,12 +15,12 @@
       </dl>
     </section>
     <section class="panel">
-      <h3>发密文请求</h3>
+      <h3>发送</h3>
       <div class="form-grid">
-        <label for="plain">对照明文</label>
+        <label for="plain">明文</label>
         <textarea id="plain" v-model="plain" rows="3" />
       </div>
-      <p class="summary">即将放入 <code>data</code> 的值：{{ previewLabel }}</p>
+      <p class="summary">即将放入 <code>data</code> 的{{ previewLabel }}。准备密文的请求可以不看，DevPeek 里看下面这次发送。</p>
       <pre class="cipher-preview">{{ cipher || '准备中…' }}</pre>
       <div class="actions">
         <button class="btn primary" type="button" :disabled="!cipher" @click="send">

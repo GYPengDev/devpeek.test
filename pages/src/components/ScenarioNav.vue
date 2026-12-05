@@ -2,9 +2,9 @@
   <aside class="nav">
     <div class="nav-brand">
       <router-link to="/" class="nav-item" style="padding: 0; background: none; box-shadow: none">
-        <p class="brand">DevPeek 功能测试</p>
+        <p class="brand">参数转换示例</p>
       </router-link>
-      <p>左侧选场景，右侧发真实流量。对照 DevPeek 抓包 / Mock / 转发。</p>
+      <p>选一个算法，复制参数，发送后在 DevPeek 里看明文。</p>
     </div>
     <div class="nav-search">
       <input v-model="keyword" type="search" placeholder="搜索场景或功能点" />
