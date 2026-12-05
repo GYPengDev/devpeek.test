@@ -2,8 +2,15 @@
 export const API_BASE = import.meta.env.VITE_API_BASE ?? ''
 export const WS_BASE = API_BASE ? API_BASE.replace(/^http/, 'ws') : ''
 
+/** 生产构建挂在 /playground/ 下，接口也走这个前缀。本地开发仍是 /api。 */
+function sameOriginPath(path) {
+  if (API_BASE) return path
+  const base = (import.meta.env.BASE_URL || '/').replace(/\/$/, '')
+  return `${base}${path}`
+}
+
 export function apiUrl(path, query) {
-  const url = new URL(path, API_BASE || 'http://127.0.0.1')
+  const url = new URL(sameOriginPath(path), API_BASE || 'http://127.0.0.1')
   if (query) {
     for (const [key, value] of Object.entries(query)) {
       if (value != null) url.searchParams.set(key, String(value))

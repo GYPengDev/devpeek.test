@@ -2,7 +2,7 @@ name = "devpeek-test"
 main = "src/index.mjs"
 compatibility_date = "2026-12-05"
 compatibility_flags = ["nodejs_compat"]
-workers_dev = true
+workers_dev = false
 
 [observability]
 enabled = true
@@ -14,11 +14,14 @@ enabled = true
 port = 8787
 ip = "127.0.0.1"
 
-# 与 Pages 共用 devpeek-test.ypgao.com：/api、/ws 进 Worker，其余走 Pages。
-[[routes]]
-pattern = "devpeek-test.ypgao.com/api/*"
-zone_name = "ypgao.com"
+# 只挂在主站路径上。静态文件在 pages/dist 根目录，对外前缀是 /playground。
+[assets]
+directory = "../pages/dist"
+binding = "ASSETS"
+base_path = "/playground"
+not_found_handling = "single-page-application"
+run_worker_first = ["/playground/api/*", "/playground/ws/*"]
 
 [[routes]]
-pattern = "devpeek-test.ypgao.com/ws/*"
+pattern = "devpeek.ypgao.com/playground*"
 zone_name = "ypgao.com"
