@@ -29,7 +29,7 @@ pnpm dev
 
 Cloudflare 上 Pages 项目和 Worker 都叫 `devpeek-test`，生产分支是 `master`。推送到 `master` 会自动构建部署。
 
-Pages 在仓库根目录执行 `pnpm install --frozen-lockfile && pnpm --dir pages build`，输出 `pages/dist`。Worker 在仓库根目录执行 `pnpm install --frozen-lockfile`，再 `pnpm --dir worker deploy`。
+Pages 在仓库根目录执行 `pnpm install --frozen-lockfile && pnpm --dir pages build`，输出 `pages/dist`。Worker 由 Cloudflare 安装依赖后执行 `pnpm --dir worker run deploy`。这里必须写 `run`，否则 pnpm 会把它当成自己的 `deploy` 命令。
 
 两边共用 `https://demo.devpeek.com`：`/api/*` 和 `/ws/*` 进 Worker，其余走 Pages。路由写在 `worker/wrangler.toml`。
 
