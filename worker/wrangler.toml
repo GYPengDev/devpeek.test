@@ -14,11 +14,11 @@ enabled = true
 port = 8787
 ip = "127.0.0.1"
 
-# 与 Pages 共用 demo.devpeek.com：/api、/ws 进 Worker，其余走 Pages。
+# 与 Pages 共用 devpeek-test.ypgao.com：/api、/ws 进 Worker，其余走 Pages。
 [[routes]]
-pattern = "demo.devpeek.com/api/*"
-zone_name = "devpeek.com"
+pattern = "devpeek-test.ypgao.com/api/*"
+zone_name = "ypgao.com"
 
 [[routes]]
-pattern = "demo.devpeek.com/ws/*"
-zone_name = "devpeek.com"
+pattern = "devpeek-test.ypgao.com/ws/*"
+zone_name = "ypgao.com"
