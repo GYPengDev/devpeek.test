@@ -2,25 +2,11 @@
   "name": "devpeek-test",
   "private": true,
   "version": "0.1.0",
-  "type": "module",
-  "description": "DevPeek 内部功能测试 Demo（场景目录 + 可发真实流量的页面）",
+  "description": "DevPeek 公开用例：Pages 场景目录 + Worker API",
   "scripts": {
-    "dev": "node scripts/dev.mjs",
-    "dev:web": "vite",
-    "dev:api": "node --openssl-legacy-provider server/index.mjs",
-    "build": "vite build",
-    "preview": "vite preview --host"
-  },
-  "dependencies": {
-    "vue": "^3.5.13",
-    "vue-router": "^4.5.0",
-    "ws": "^8.18.0"
-  },
-  "devDependencies": {
-    "@vitejs/plugin-vue": "^5.2.1",
-    "vite": "^6.2.0"
-  },
-  "pnpm": {
-    "onlyBuiltDependencies": ["esbuild"]
+    "dev": "pnpm -r --parallel --stream dev",
+    "dev:pages": "pnpm --dir pages dev",
+    "dev:worker": "pnpm --dir worker dev",
+    "build:pages": "pnpm --dir pages build"
   }
 }

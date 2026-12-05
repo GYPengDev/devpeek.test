@@ -4,7 +4,7 @@
     <p>左侧两组：请求解密（POST 密文字段）和响应解密（GET，密文在回包里）。浏览器走 DevPeek 代理（默认 <code>8888</code>）。</p>
     <h3>请求解密</h3>
     <ol>
-      <li>执行 <code>pnpm install</code> 与 <code>pnpm dev</code>。页面默认 <code>5173</code>，API 默认 <code>http://172.20.3.82:4177</code>（走局域网 IP，便于 DevPeek 抓到）。</li>
+      <li>在仓库根执行 <code>pnpm install</code> 与 <code>pnpm dev</code>。用局域网 IP 打开页面（默认端口 <code>5173</code>），<code>/api</code> 由页面同源转到本机 Worker <code>8787</code>，这样 DevPeek 才能抓到。</li>
       <li>按页上参数建加解密规则，再对 Body 字段 <code>data</code> 建<strong>请求</strong>参数转换。</li>
       <li>点「POST /api/transform/…」发密文。忽略准备密文时的 <code>/api/crypto/pack</code>。</li>
       <li>抓包详情的「参数转换」应出现对照明文 <code>hello-devpeek</code>（摘要类除外）。</li>

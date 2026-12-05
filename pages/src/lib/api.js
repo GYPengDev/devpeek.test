@@ -1,13 +1,15 @@
-export const API_BASE = import.meta.env.VITE_API_BASE || 'http://172.20.3.82:4177'
-export const WS_BASE = API_BASE.replace(/^http/, 'ws')
+/** 默认同源。设置 VITE_API_BASE 时才打到别的源。 */
+export const API_BASE = import.meta.env.VITE_API_BASE ?? ''
+export const WS_BASE = API_BASE ? API_BASE.replace(/^http/, 'ws') : ''
 
 export function apiUrl(path, query) {
-  const url = new URL(path, API_BASE)
+  const url = new URL(path, API_BASE || 'http://127.0.0.1')
   if (query) {
     for (const [key, value] of Object.entries(query)) {
       if (value != null) url.searchParams.set(key, String(value))
     }
   }
+  if (!API_BASE) return `${url.pathname}${url.search}`
   return url.toString()
 }
 

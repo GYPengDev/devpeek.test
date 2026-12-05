@@ -1,0 +1,8 @@
+name = "devpeek-test"
+main = "src/index.mjs"
+compatibility_date = "2026-12-05"
+compatibility_flags = ["nodejs_compat"]
+
+[dev]
+port = 8787
+ip = "127.0.0.1"

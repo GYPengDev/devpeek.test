@@ -1,6 +1,15 @@
 # DevPeek 功能测试 Demo
 
-内部场景目录，覆盖 **参数转换** 的请求解密与响应解密。左侧选场景，右侧发真实流量，对照 DevPeek 解密结果。
+场景目录，覆盖 **参数转换** 的请求解密与响应解密。左侧选场景，右侧发真实流量，对照 DevPeek 解密结果。
+
+仓库里是两个服务：
+
+| 目录 | 部署 |
+| --- | --- |
+| `pages/` | Cloudflare Pages。Vite 场景页 |
+| `worker/` | Cloudflare Worker。`/api` 与 `/ws/echo` |
+
+密钥和字段表在 `pages/src/lib/`，Worker 直接引用，避免两套参数。
 
 ## 运行
 
@@ -11,10 +20,14 @@ pnpm dev
 
 | 服务 | 默认地址 |
 | --- | --- |
-| 场景页 | http://127.0.0.1:5173 |
-| API | http://172.20.3.82:4177 |
+| 场景页 | http://127.0.0.1:5173 ，并用局域网 IP 打开 |
+| Worker | http://127.0.0.1:8787 |
 
-浏览器走 DevPeek 代理（默认 `8888`）。
+页面把 `/api`、`/ws` 代理到 Worker，浏览器只看见页面这一源。用局域网 IP 打开，请求才会走出本机回环，DevPeek 系统代理（默认 `8888`）才能抓到。
+
+## 发布
+
+Pages 的根目录设为 `pages`，构建命令 `pnpm build`，输出 `dist`。Worker 的根目录设为 `worker`，部署命令 `pnpm deploy`。两边用同一个自定义域名：`/api/*` 和 `/ws/*` 先落到 Worker，其余走 Pages。`wrangler.toml` 只放在 `worker/`。
 
 ## 案例
 
@@ -37,7 +50,7 @@ pnpm dev
 | SHA-256 | `#/transform/sha256` | SHA-256（不可逆） |
 | HMAC-SHA256 | `#/transform/hmac-sha256` | HMAC-SHA256（不可逆） |
 
-密钥与主仓库 `tests/unit/conversion` 用例一致。RSA 演示密钥在 `src/lib/rsaDemoKeys.js`。
+密钥与主仓库 `tests/unit/conversion` 用例一致。RSA 演示密钥在 `pages/src/lib/rsaDemoKeys.js`。
 
 准备密文会先打 `POST /api/crypto/pack`，真正给参数转换看的是 `POST /api/transform/<id>`。多参数 Form 页走 `POST /api/crypto/pack-form-multi` 与 `POST /api/transform/aes-form-multi`。
 
@@ -56,10 +69,10 @@ GET，请求无密文。可逆算法一页，回包 `{"data":"<密文>"}`。形�
 
 真正给响应转换看的是 `GET /api/response/<id>` 或 `GET /api/response-shape/<shape>`。
 
-DES-CBC 在 OpenSSL 3 默认不可用。`pnpm dev` / `pnpm dev:api` 已加上 `--openssl-legacy-provider`，保证本仓库能发出密文。DevPeek 进程若未开 legacy，解密可能失败。
+DES-CBC、3DES 走 Worker 里的 `node:crypto`（`nodejs_compat`）。DevPeek 进程若未开 legacy provider，解密可能失败。
 
 RSA PKCS#1 私钥解密在 Node 20+ 可能被禁用（CVE-2023-46809）；本页仍会发出密文，OAEP 页可完整往返。
 
 ## 加场景
 
-`src/scenarios/<id>/` 增加 `meta.js` + `Page.vue`，并在 `server/lib/demoCrypto.mjs`、`src/lib/transformCases.js` 补同一套参数。响应形状页走 `server/routes/http.mjs` 的 `/api/response-shape/`。
+`pages/src/scenarios/<id>/` 增加 `meta.js` + `Page.vue`，并在 `worker/src/demoCrypto.mjs`、`pages/src/lib/transformCases.js` 补同一套参数。响应形状页走 `worker/src/http.mjs` 的 `/api/response-shape/`。

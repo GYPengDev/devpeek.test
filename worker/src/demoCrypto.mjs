@@ -7,14 +7,14 @@ import {
   privateDecrypt,
   publicEncrypt,
 } from 'node:crypto'
-import { RSA_PRIVATE_KEY, RSA_PUBLIC_KEY } from '../../src/lib/rsaDemoKeys.js'
+import { RSA_PRIVATE_KEY, RSA_PUBLIC_KEY } from '../../pages/src/lib/rsaDemoKeys.js'
 import {
   AES_FORM_KEY_A,
   AES_FORM_KEY_B,
   AES_FORM_REQUEST_FIELDS,
   AES_FORM_RESPONSE_FIELDS,
   aesFormKeyForGroup,
-} from '../../src/lib/aesFormMulti.js'
+} from '../../pages/src/lib/aesFormMulti.js'
 
 export { RSA_PRIVATE_KEY, RSA_PUBLIC_KEY }
 export {
