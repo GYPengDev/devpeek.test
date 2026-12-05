@@ -27,7 +27,11 @@ pnpm dev
 
 ## 发布
 
-Pages 的根目录设为 `pages`，构建命令 `pnpm build`，输出 `dist`。Worker 的根目录设为 `worker`，部署命令 `pnpm deploy`。两边用同一个自定义域名：`/api/*` 和 `/ws/*` 先落到 Worker，其余走 Pages。`wrangler.toml` 只放在 `worker/`。
+Cloudflare 上 Pages 项目和 Worker 都叫 `devpeek-test`，生产分支是 `master`。推送到 `master` 会自动构建部署。
+
+Pages 在仓库根目录执行 `pnpm install --frozen-lockfile && pnpm --dir pages build`，输出 `pages/dist`。Worker 在仓库根目录执行 `pnpm install --frozen-lockfile`，再 `pnpm --dir worker deploy`。
+
+两边共用 `https://demo.devpeek.com`：`/api/*` 和 `/ws/*` 进 Worker，其余走 Pages。路由写在 `worker/wrangler.toml`。
 
 ## 案例
 
