@@ -1,6 +1,6 @@
 <template>
   <section class="panel welcome">
-    <h2>参数转换测试</h2>
+    <h1>请求与响应参数转换</h1>
     <p>左侧两组：请求解密（POST 密文字段）和响应解密（GET，密文在回包里）。浏览器走 DevPeek 代理（默认 <code>8888</code>）。</p>
     <h3>请求解密</h3>
     <ol>

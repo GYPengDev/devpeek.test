@@ -2,7 +2,7 @@
   <aside class="nav">
     <div class="nav-brand">
       <router-link to="/" class="nav-item" style="padding: 0; background: none; box-shadow: none">
-        <h1>DevPeek 功能测试</h1>
+        <p class="brand">DevPeek 功能测试</p>
       </router-link>
       <p>左侧选场景，右侧发真实流量。对照 DevPeek 抓包 / Mock / 转发。</p>
     </div>

@@ -1,6 +1,6 @@
 <template>
   <header class="scenario-header">
-    <h2>{{ meta.title }}</h2>
+    <h1>{{ meta.title }}</h1>
     <p class="summary">{{ meta.summary }}</p>
     <div class="chips">
       <span v-for="feature in meta.features || []" :key="feature" class="chip">{{ feature }}</span>

@@ -19,6 +19,7 @@ ip = "127.0.0.1"
 directory = "../pages/dist"
 binding = "ASSETS"
 base_path = "/playground"
+html_handling = "drop-trailing-slash"
 not_found_handling = "single-page-application"
 run_worker_first = ["/playground/api/*", "/playground/ws/*"]
 

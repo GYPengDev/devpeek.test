@@ -31,6 +31,8 @@ pnpm dev
 
 页面和接口都在这个路径下：`/playground/api/*`、`/playground/ws/*` 进 Worker 逻辑，其余 `/playground/*` 是场景页。主站其它路径不动。本地开发仍是 `http://127.0.0.1:5173` 和 `/api`。
 
+场景使用普通路径，例如线上 `https://devpeek.ypgao.com/playground/transform/aes-cbc`。旧书签里的 `#/transform/aes-cbc` 打开后会落到同一路径。目录在 `/playground/sitemap.xml`。
+
 ## 案例
 
 ### 请求解密
@@ -39,18 +41,18 @@ pnpm dev
 
 | 场景 | 路由 | DevPeek 算法 |
 | --- | --- | --- |
-| Base64 | `#/transform/base64` | Base64 |
-| AES-ECB | `#/transform/aes-ecb` | AES-ECB |
-| AES-CBC | `#/transform/aes-cbc` | AES-CBC |
-| AES 多参数 Form | `#/transform/aes-form-multi` | AES-ECB 双密钥，请求/响应各 4 个 urlencoded 字段 |
-| AES-GCM | `#/transform/aes-gcm` | AES-GCM（Tag 拼接在密文末尾） |
-| DES-CBC | `#/transform/des-cbc` | DES-CBC |
-| 3DES-CBC | `#/transform/3des-cbc` | 3DES-CBC |
-| RSA PKCS#1 | `#/transform/rsa-pkcs1` | RSA / PKCS#1 |
-| RSA OAEP | `#/transform/rsa-oaep` | RSA / OAEP SHA-256 |
-| MD5 | `#/transform/md5` | MD5（不可逆） |
-| SHA-256 | `#/transform/sha256` | SHA-256（不可逆） |
-| HMAC-SHA256 | `#/transform/hmac-sha256` | HMAC-SHA256（不可逆） |
+| Base64 | `/transform/base64` | Base64 |
+| AES-ECB | `/transform/aes-ecb` | AES-ECB |
+| AES-CBC | `/transform/aes-cbc` | AES-CBC |
+| AES 多参数 Form | `/transform/aes-form-multi` | AES-ECB 双密钥，请求/响应各 4 个 urlencoded 字段 |
+| AES-GCM | `/transform/aes-gcm` | AES-GCM（Tag 拼接在密文末尾） |
+| DES-CBC | `/transform/des-cbc` | DES-CBC |
+| 3DES-CBC | `/transform/3des-cbc` | 3DES-CBC |
+| RSA PKCS#1 | `/transform/rsa-pkcs1` | RSA / PKCS#1 |
+| RSA OAEP | `/transform/rsa-oaep` | RSA / OAEP SHA-256 |
+| MD5 | `/transform/md5` | MD5（不可逆） |
+| SHA-256 | `/transform/sha256` | SHA-256（不可逆） |
+| HMAC-SHA256 | `/transform/hmac-sha256` | HMAC-SHA256（不可逆） |
 
 密钥与主仓库 `tests/unit/conversion` 用例一致。RSA 演示密钥在 `pages/src/lib/rsaDemoKeys.js`。
 
@@ -62,12 +64,12 @@ GET，请求无密文。可逆算法一页，回包 `{"data":"<密文>"}`。形�
 
 | 场景 | 路由 | 测什么 |
 | --- | --- | --- |
-| Base64 … RSA OAEP | `#/response/<id>` | 响应 JSON 字段 `data` |
-| 整段密文 | `#/response/whole` | 响应整段正文（text/plain） |
-| 嵌套字段 | `#/response/nested` | `result.data` |
-| 整段 JSON | `#/response/json` | 整段加密后的 JSON 对象，解密后应能展开 |
-| 数组路径 | `#/response/array` | `list[0].data`，当前不支持（预期失败） |
-| octet-stream | `#/response/octet` | `Content-Type: application/octet-stream`，当前跳过 |
+| Base64 … RSA OAEP | `/response/<id>` | 响应 JSON 字段 `data` |
+| 整段密文 | `/response/whole` | 响应整段正文（text/plain） |
+| 嵌套字段 | `/response/nested` | `result.data` |
+| 整段 JSON | `/response/json` | 整段加密后的 JSON 对象，解密后应能展开 |
+| 数组路径 | `/response/array` | `list[0].data`，当前不支持（预期失败） |
+| octet-stream | `/response/octet` | `Content-Type: application/octet-stream`，当前跳过 |
 
 真正给响应转换看的是 `GET /api/response/<id>` 或 `GET /api/response-shape/<shape>`。
 

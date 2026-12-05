@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://devpeek.ypgao.com/playground/sitemap.xml

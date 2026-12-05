@@ -1,7 +1,4 @@
-export const groups = [
-  { id: 'transform', title: '参数转换 · 请求' },
-  { id: 'response', title: '参数转换 · 响应' },
-]
+export { groups } from './seo.js'
 
 const metaModules = import.meta.glob('./scenarios/*/meta.js', { eager: true })
 const pageModules = import.meta.glob('./scenarios/*/Page.vue')
