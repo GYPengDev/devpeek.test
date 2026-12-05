@@ -12,8 +12,12 @@ const HOME_DESCRIPTION = 'DevPeek 参数转换的公开用例。覆盖 Base64、
 
 export function canonicalUrl(path) {
   const normalized = path.startsWith('/') ? path : `/${path}`
-  if (normalized === '/') return `${SITE_ORIGIN}${SITE_BASE}/`
+  if (normalized === '/') return `${SITE_ORIGIN}${SITE_BASE}`
   return `${SITE_ORIGIN}${SITE_BASE}${normalized}`
+}
+
+function homeHref(linkBase = SITE_BASE) {
+  return linkBase || '/'
 }
 
 export function homeDocument(items = []) {
@@ -71,7 +75,7 @@ export function renderBody(doc, linkBase = SITE_BASE) {
       '<main>',
       `<h1>${escapeHtml(doc.heading)}</h1>`,
       `<p>${escapeHtml(doc.description)}</p>`,
-      `<p><a href="${linkBase}/">全部参数转换用例</a></p>`,
+      `<p><a href="${homeHref(linkBase)}">全部参数转换用例</a></p>`,
       '</main>',
     ].join('')
   }
@@ -118,6 +122,15 @@ export function applyDocumentSeo(doc) {
     document.head.appendChild(script)
   }
   script.textContent = JSON.stringify(jsonLd(doc))
+}
+
+export function applyNotFoundSeo() {
+  if (typeof document === 'undefined') return
+  document.title = `页面不存在 · ${SITE_NAME}`
+  upsertMeta('name', 'description', '这个地址没有对应的参数转换用例。')
+  upsertMeta('name', 'robots', 'noindex, follow')
+  document.head.querySelector('link[rel="canonical"]')?.remove()
+  document.getElementById('seo-jsonld')?.remove()
 }
 
 function jsonLd(doc) {
